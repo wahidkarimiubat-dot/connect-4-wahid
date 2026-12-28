@@ -1,0 +1,32 @@
+# Render Blueprint — deploys the Connect Four web service in one click.
+#
+#   1. git init && git add -A && git commit && push to a new GitHub repo
+#   2. Render -> New -> Blueprint, pick that repo. This file auto-creates
+#      the web service.
+#   3. Provide the DATABASE_URL env var (your Neon **Pooled** connection
+#      string) when prompted. The app auto-creates tables on first boot.
+#
+# Neon (external) is not created by this blueprint. Use Neon's **Pooled**
+# connection string. Without DATABASE_URL the app falls back to local SQLite
+# (which is ephemeral on Render).
+#
+# The free plan sleeps after ~15 min idle; switch to a paid plan to stay warm.
+
+services:
+  - type: web
+    name: connect-four-ai
+    region: oregon          # pick the closest; or "frankfurt", "singapore"
+    runtime: python
+    plan: free
+    # Install the CPU-only torch wheel first, then the rest of the deps.
+    buildCommand: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /api/about
+    envVars:
+      # Render injects PORT automatically; the app binds 0.0.0.0:$PORT.
+      - key: DATABASE_URL
+        sync: false          # set in the dashboard: postgresql://...neon.tech/c4db?pool=true
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: C4_TRUST_PROXY
+        value: "1"

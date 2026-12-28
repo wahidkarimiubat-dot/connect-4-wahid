@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antor AI · Connect Four</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <div class="brand-dots">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="brand-copy">
+        <span class="eyebrow">Antor AI · Neural MCTS</span>
+        <h1>Connect <span>Four</span></h1>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="specs" aria-hidden="true">
+        <span>7 × 6</span>
+        <span>MCTS + NN</span>
+      </div>
+      <div class="model-badge" id="modelBadge" title="AI model status">
+        <span class="dot" id="modelDot"></span>
+        <span id="modelText">loading…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="board-wrap" aria-label="Game board">
+      <div class="stage-bar">
+        <span class="stage-label"><i aria-hidden="true"></i>Live board</span>
+        <span class="stage-meta">Four in a row wins</span>
+      </div>
+      <div class="turn-banner" id="turnBanner" data-turn="you" role="status" aria-live="polite">
+        <span class="tb-tag" aria-hidden="true">Status</span>
+        <span class="tb-dot" aria-hidden="true"></span>
+        <span class="tb-text" id="bannerText">Your turn</span>
+      </div>
+      <div class="board-frame" id="boardFrame" data-turn="you">
+        <span class="corner tl" aria-hidden="true"></span>
+        <span class="corner tr" aria-hidden="true"></span>
+        <span class="corner bl" aria-hidden="true"></span>
+        <span class="corner br" aria-hidden="true"></span>
+        <div class="board" id="board" role="grid" aria-label="Connect Four board"></div>
+      </div>
+      <div class="drop-shadow" id="dropShadow"></div>
+    </section>
+
+    <aside class="panel" aria-label="Match controls">
+      <div class="panel-head">
+        <span class="panel-title">Control Deck</span>
+        <span class="panel-code">CF / 01</span>
+      </div>
+
+      <div class="status" id="status">
+        <span class="status-kicker">Match status</span>
+        <div class="status-row">
+          <span class="turn-dot" id="turnDot"></span>
+          <span class="status-turn" id="turnLabel">Your turn</span>
+        </div>
+        <span class="status-sub" id="turnSub">Pick a column</span>
+      </div>
+
+      <div class="controls">
+        <div class="field account" id="loginForm">
+          <label for="username">Sign in</label>
+          <input type="text" id="username" maxlength="32" placeholder="username" autocomplete="username"
+                 autocapitalize="none" spellcheck="false">
+          <input type="password" id="password" minlength="8" placeholder="password" autocomplete="current-password">
+          <div class="actions auth-actions">
+            <button type="button" class="btn primary" id="signIn">Sign in</button>
+            <button type="button" class="btn" id="register">Create account</button>
+          </div>
+          <p class="hint auth-hint" id="authHint"></p>
+        </div>
+
+        <div class="field account signed-in-box hidden" id="signedIn">
+          <label>Account</label>
+          <div class="signed-in-row">
+            <span class="user-chip" id="signedInName">—</span>
+            <button type="button" class="btn small" id="signOut">Sign out</button>
+          </div>
+        </div>
+
+        <div class="field name-field" id="guestField">
+          <label for="playerName">Name</label>
+          <input type="text" id="playerName" maxlength="32" placeholder="anonymous" autocomplete="off">
+        </div>
+        <div class="field">
+          <label>Difficulty</label>
+          <div class="seg" id="difficulty" role="group" aria-label="Difficulty">
+            <button type="button" data-level="easy" aria-pressed="false">Easy</button>
+            <button type="button" data-level="medium" class="on" aria-pressed="true">Medium</button>
+            <button type="button" data-level="hard" aria-pressed="false">Hard</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>First move</label>
+          <div class="seg" id="first" role="group" aria-label="First move">
+            <button type="button" data-first="player" class="on" aria-pressed="true">You</button>
+            <button type="button" data-first="ai" aria-pressed="false">AI</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="newGame">New game</button>
+        <button type="button" class="btn" id="undo">Undo</button>
+      </div>
+
+      <p class="hint" id="hint"></p>
+
+      <details class="leader" id="leaderWrap">
+        <summary>Leaderboard</summary>
+        <ol id="leaderboard" class="lb">
+          <li class="lb-empty">No games recorded yet.</li>
+        </ol>
+      </details>
+
+      <details class="leader" id="historyWrap">
+        <summary>My recent games</summary>
+        <ul id="myHistory" class="lh">
+          <li class="lb-empty">Play a few games first.</li>
+        </ul>
+      </details>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <span>Antor AI</span>
+    <span class="foot-sep" aria-hidden="true"></span>
+    <span>Neural MCTS arena · keys 1–7 drop a piece</span>
+  </footer>
+</div>
+
+<template id="rowTemplate"><div class="row"></div></template>
+<script src="app.js"></script>
+</body>
+</html>

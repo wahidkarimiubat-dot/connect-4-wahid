@@ -1,0 +1,8 @@
+numpy>=1.26
+psycopg[binary]>=3.1
+# CPU-only torch. The extra index is a global option for this file; the
+# PyTorch CPU wheels use a +cpu local version (e.g. 2.5.1+cpu) which sorts
+# above the plain PyPI wheel, so CPU torch wins. On Render the buildCommand
+# also installs CPU torch explicitly before this file (belt and braces).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.0

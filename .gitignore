@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local dev database (Render uses Neon via DATABASE_URL; local runs use this)
+c4.db
+*.sqlite3
+
+# Secrets / local config
+.env
+
+# course assignment (kept local, not part of the project)
+CSE_4383_Assignment_Fall_2026.docx.pdf
